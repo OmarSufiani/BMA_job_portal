@@ -1,0 +1,58 @@
+{% extends 'dashboard.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <h2 class="mb-3">Academic Qualifications</h2>
+
+  <a href="{% url 'form' %}" class="btn btn-primary btn-sm mb-3">Add New Qualification</a>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead class="table-dark">
+        <tr class="text-nowrap">
+          <th>Institution</th>
+          <th>Adm No</th>
+          <th>Area of Study</th>
+          <th>Specialization</th>
+          <th>Award</th>
+          <th>Course</th>
+          <th>Grade</th>
+          <th>Examiner</th>
+          <th>Certificate No</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Graduation Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for qualification in qualifications %}
+        <tr>
+          <td>{{ qualification.instituition_name }}</td>
+          <td>{{ qualification.admno }}</td>
+          <td>{{ qualification.area_of_study }}</td>
+          <td>{{ qualification.specialization }}</td>
+          <td>{{ qualification.award }}</td>
+          <td>{{ qualification.course }}</td>
+          <td>{{ qualification.grade }}</td>
+          <td>{{ qualification.examiner }}</td>
+          <td>{{ qualification.certificate_no }}</td>
+          <td>{{ qualification.start_date }}</td>
+          <td>{{ qualification.end_date }}</td>
+          <td>{{ qualification.graduation_date }}</td>
+          <td>
+            <a href="{% url 'update' qualification.pk %}" class="btn btn-sm btn-warning mb-1">Edit</a>
+            <a href="{% url 'delete' qualification.pk %}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="13" class="text-center text-muted">No academic qualifications found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

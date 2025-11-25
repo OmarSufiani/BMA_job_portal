@@ -1,0 +1,59 @@
+{% extends 'dashboard.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Employment Records</h4>
+        <a href="{% url 'employment_add' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Add Employment
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <th>#</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Salary</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in employment %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ item.designation }}</td>
+                        <td>{{ item.department }}</td>
+                        <td>{{ item.gross_salary }}</td>
+                        <td>{{ item.start_date }}</td>
+                        <td>{{ item.end_date }}</td>
+
+                        <td>
+                            <a href="{% url 'employment_edit' item.id %}" class="btn btn-sm btn-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'employment_delete' item.id %}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this?');">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No employment records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
